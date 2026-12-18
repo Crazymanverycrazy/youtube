@@ -1,0 +1,26 @@
+name: Public hosted runner admission probe
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  probe:
+    name: Can GitHub assign a public hosted runner?
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Emit minimal runner receipt
+        shell: bash
+        run: |
+          set -eu
+          echo "PUBLIC_HOSTED_RUNNER_ASSIGNED"
+          printf 'kernel='
+          uname -s
+          printf 'architecture='
+          uname -m
+          printf 'python='
+          python3 --version
